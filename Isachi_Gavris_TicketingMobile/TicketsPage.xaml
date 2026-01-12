@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Isachi_Gavris_TicketingMobile.TicketsPage"
+             Title="Lista Tichete">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+" Clicked="OnAddTicketClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*">
+        <SearchBar x:Name="searchBar" 
+                   Grid.Row="0"
+                   Placeholder="Cauta dupa descriere..." 
+                   TextChanged="OnSearchBarTextChanged"
+                   Margin="10,10,10,0"/>
+
+        <RefreshView x:Name="refreshView" 
+                     Grid.Row="1"
+                     Refreshing="refreshView_Refreshing">
+
+            <CollectionView x:Name="listView"
+                            SelectionMode="Single"
+                            SelectionChanged="OnSelectionChanged"
+                            Margin="10">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,5" BorderColor="LightGray" CornerRadius="5" Padding="10">
+                            <StackLayout>
+                                <Label Text="{Binding Description}" FontSize="18" FontAttributes="Bold" />
+
+                                <StackLayout Orientation="Horizontal" Spacing="10">
+                                    <Label Text="Status:" FontAttributes="Bold" TextColor="Gray"/>
+                                    <Label Text="{Binding Status}" FontAttributes="Bold">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="Deschis">
+                                                <Setter Property="TextColor" Value="Red" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="Rezolvat">
+                                                <Setter Property="TextColor" Value="Green" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </StackLayout>
+
+                                <Label Text="{Binding CreatedDate, StringFormat='{0:dd/MM/yyyy}'}" FontSize="12" TextColor="Gray"/>
+                            </StackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>
